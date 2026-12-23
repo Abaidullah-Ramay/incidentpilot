@@ -1,0 +1,58 @@
+{
+  "name": "halyard-incidents",
+  "version": "1.0.0",
+  "seed": 20260302,
+  "reference_date": "2026-03-02T00:00:00+00:00",
+  "content_sha256": "5d0f6c4ae3413399ff7dfc1bd29f66620bfdeffa51da95146c91d73988a57722",
+  "fictional": true,
+  "generator": "incidentpilot.data.generator (python -m incidentpilot seed)",
+  "counts": {
+    "cases": 18,
+    "logs": 7119,
+    "metric_points": 95160,
+    "deployments": 14,
+    "alerts": 21
+  },
+  "split": {
+    "dev": [
+      "INC-2401",
+      "INC-2402",
+      "INC-2403",
+      "INC-2404",
+      "INC-2405",
+      "INC-2406",
+      "INC-2407",
+      "INC-2408",
+      "INC-2409",
+      "INC-2410",
+      "INC-2411",
+      "INC-2412"
+    ],
+    "holdout": [
+      "INC-2413",
+      "INC-2414",
+      "INC-2415",
+      "INC-2416",
+      "INC-2417",
+      "INC-2418"
+    ]
+  },
+  "label_distribution": {
+    "dev": {
+      "config_regression": 2,
+      "db_pool_exhaustion": 2,
+      "false_alarm": 2,
+      "queue_backlog": 2,
+      "slow_upstream": 2,
+      "unknown": 2
+    },
+    "holdout": {
+      "config_regression": 1,
+      "db_pool_exhaustion": 1,
+      "false_alarm": 1,
+      "queue_backlog": 1,
+      "slow_upstream": 1,
+      "unknown": 1
+    }
+  }
+}

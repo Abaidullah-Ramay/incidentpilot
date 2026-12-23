@@ -1,0 +1,916 @@
+[
+ {
+  "case_id": "INC-2401",
+  "root_cause": "db_pool_exhaustion",
+  "root_service": "checkout-api",
+  "mandatory_evidence": [
+   [
+    "met:INC-2401:checkout-api:db_pool_in_use",
+    "met:INC-2401:checkout-api:db_pool_wait_ms"
+   ],
+   [
+    "dep:INC-2401:2"
+   ],
+   [
+    "log:INC-2401:0209",
+    "log:INC-2401:0213",
+    "log:INC-2401:0221",
+    "log:INC-2401:0227",
+    "log:INC-2401:0233",
+    "log:INC-2401:0239",
+    "log:INC-2401:0245",
+    "log:INC-2401:0250",
+    "log:INC-2401:0257",
+    "log:INC-2401:0260",
+    "log:INC-2401:0268",
+    "log:INC-2401:0273",
+    "log:INC-2401:0280",
+    "log:INC-2401:0289",
+    "log:INC-2401:0292",
+    "log:INC-2401:0299",
+    "log:INC-2401:0304",
+    "log:INC-2401:0310",
+    "log:INC-2401:0316",
+    "log:INC-2401:0323",
+    "log:INC-2401:0329",
+    "log:INC-2401:0334",
+    "log:INC-2401:0339",
+    "log:INC-2401:0347",
+    "log:INC-2401:0353",
+    "log:INC-2401:0357",
+    "log:INC-2401:0364",
+    "log:INC-2401:0371",
+    "log:INC-2401:0375",
+    "log:INC-2401:0382",
+    "log:INC-2401:0387",
+    "log:INC-2401:0392",
+    "log:INC-2401:0401",
+    "log:INC-2401:0405",
+    "log:INC-2401:0409",
+    "log:INC-2401:0417",
+    "log:INC-2401:0422",
+    "log:INC-2401:0426",
+    "log:INC-2401:0435",
+    "log:INC-2401:0441",
+    "log:INC-2401:0445",
+    "log:INC-2401:0450",
+    "log:INC-2401:0457",
+    "log:INC-2401:0460",
+    "log:INC-2401:0467",
+    "log:INC-2401:0216",
+    "log:INC-2401:0229",
+    "log:INC-2401:0243",
+    "log:INC-2401:0255",
+    "log:INC-2401:0267",
+    "log:INC-2401:0281",
+    "log:INC-2401:0293",
+    "log:INC-2401:0307",
+    "log:INC-2401:0321",
+    "log:INC-2401:0333",
+    "log:INC-2401:0345",
+    "log:INC-2401:0358",
+    "log:INC-2401:0373",
+    "log:INC-2401:0386",
+    "log:INC-2401:0400",
+    "log:INC-2401:0412",
+    "log:INC-2401:0423",
+    "log:INC-2401:0436",
+    "log:INC-2401:0449",
+    "log:INC-2401:0459"
+   ]
+  ],
+  "decoy_evidence": [
+   "dep:INC-2401:1",
+   "met:INC-2401:payments-api:upstream_latency_p99_ms"
+  ],
+  "acceptable_remediations": [
+   "rollback_deployment",
+   "adjust_connection_pool"
+  ],
+  "rationale": "v2.14.0 issues one query per cart line (N+1); checkout pool pinned at 40/40 and requests time out acquiring connections. orders-db itself keeps headroom."
+ },
+ {
+  "case_id": "INC-2402",
+  "root_cause": "db_pool_exhaustion",
+  "root_service": "inventory-api",
+  "mandatory_evidence": [
+   [
+    "met:INC-2402:inventory-api:db_pool_in_use",
+    "met:INC-2402:inventory-api:db_pool_wait_ms"
+   ],
+   [
+    "log:INC-2402:0212",
+    "log:INC-2402:0217",
+    "log:INC-2402:0222",
+    "log:INC-2402:0228",
+    "log:INC-2402:0232",
+    "log:INC-2402:0239",
+    "log:INC-2402:0247",
+    "log:INC-2402:0252",
+    "log:INC-2402:0256",
+    "log:INC-2402:0261",
+    "log:INC-2402:0270",
+    "log:INC-2402:0276",
+    "log:INC-2402:0282",
+    "log:INC-2402:0288",
+    "log:INC-2402:0293",
+    "log:INC-2402:0299",
+    "log:INC-2402:0305",
+    "log:INC-2402:0310",
+    "log:INC-2402:0316",
+    "log:INC-2402:0323",
+    "log:INC-2402:0330",
+    "log:INC-2402:0334",
+    "log:INC-2402:0343",
+    "log:INC-2402:0346",
+    "log:INC-2402:0353",
+    "log:INC-2402:0358",
+    "log:INC-2402:0366",
+    "log:INC-2402:0371",
+    "log:INC-2402:0375",
+    "log:INC-2402:0381",
+    "log:INC-2402:0385",
+    "log:INC-2402:0395",
+    "log:INC-2402:0398",
+    "log:INC-2402:0406",
+    "log:INC-2402:0410",
+    "log:INC-2402:0416",
+    "log:INC-2402:0424",
+    "log:INC-2402:0429",
+    "log:INC-2402:0436",
+    "log:INC-2402:0442",
+    "log:INC-2402:0211",
+    "log:INC-2402:0219",
+    "log:INC-2402:0227",
+    "log:INC-2402:0233",
+    "log:INC-2402:0242",
+    "log:INC-2402:0250",
+    "log:INC-2402:0258",
+    "log:INC-2402:0263",
+    "log:INC-2402:0275",
+    "log:INC-2402:0281",
+    "log:INC-2402:0291",
+    "log:INC-2402:0297",
+    "log:INC-2402:0304",
+    "log:INC-2402:0313",
+    "log:INC-2402:0322",
+    "log:INC-2402:0329",
+    "log:INC-2402:0339",
+    "log:INC-2402:0345",
+    "log:INC-2402:0354",
+    "log:INC-2402:0362",
+    "log:INC-2402:0369",
+    "log:INC-2402:0377",
+    "log:INC-2402:0382",
+    "log:INC-2402:0392",
+    "log:INC-2402:0399",
+    "log:INC-2402:0408",
+    "log:INC-2402:0413",
+    "log:INC-2402:0423",
+    "log:INC-2402:0434",
+    "log:INC-2402:0440"
+   ]
+  ],
+  "decoy_evidence": [
+   "dep:INC-2402:1",
+   "met:INC-2402:search-api:cpu_pct"
+  ],
+  "acceptable_remediations": [
+   "adjust_connection_pool",
+   "escalate_to_owner"
+  ],
+  "rationale": "Slow stock queries on orders-db hold inventory-api connections; its 20-connection pool saturates and checkout sees 503s from inventory."
+ },
+ {
+  "case_id": "INC-2403",
+  "root_cause": "slow_upstream",
+  "root_service": "fraud-partner",
+  "mandatory_evidence": [
+   [
+    "met:INC-2403:payments-api:upstream_latency_p99_ms",
+    "met:INC-2403:payments-api:upstream_timeout_rate"
+   ],
+   [
+    "log:INC-2403:0202",
+    "log:INC-2403:0206",
+    "log:INC-2403:0210",
+    "log:INC-2403:0216",
+    "log:INC-2403:0221",
+    "log:INC-2403:0226",
+    "log:INC-2403:0230",
+    "log:INC-2403:0237",
+    "log:INC-2403:0241",
+    "log:INC-2403:0244",
+    "log:INC-2403:0248",
+    "log:INC-2403:0251",
+    "log:INC-2403:0257",
+    "log:INC-2403:0264",
+    "log:INC-2403:0267",
+    "log:INC-2403:0273",
+    "log:INC-2403:0275",
+    "log:INC-2403:0279",
+    "log:INC-2403:0286",
+    "log:INC-2403:0287",
+    "log:INC-2403:0292",
+    "log:INC-2403:0298",
+    "log:INC-2403:0303",
+    "log:INC-2403:0307",
+    "log:INC-2403:0311",
+    "log:INC-2403:0318",
+    "log:INC-2403:0322",
+    "log:INC-2403:0328",
+    "log:INC-2403:0333",
+    "log:INC-2403:0337",
+    "log:INC-2403:0339",
+    "log:INC-2403:0346",
+    "log:INC-2403:0349",
+    "log:INC-2403:0353",
+    "log:INC-2403:0361",
+    "log:INC-2403:0364",
+    "log:INC-2403:0369",
+    "log:INC-2403:0373",
+    "log:INC-2403:0377",
+    "log:INC-2403:0382",
+    "log:INC-2403:0386",
+    "log:INC-2403:0390",
+    "log:INC-2403:0398",
+    "log:INC-2403:0399",
+    "log:INC-2403:0404",
+    "log:INC-2403:0408",
+    "log:INC-2403:0412",
+    "log:INC-2403:0416",
+    "log:INC-2403:0421",
+    "log:INC-2403:0426",
+    "log:INC-2403:0219",
+    "log:INC-2403:0250",
+    "log:INC-2403:0283",
+    "log:INC-2403:0313",
+    "log:INC-2403:0348",
+    "log:INC-2403:0380"
+   ]
+  ],
+  "decoy_evidence": [
+   "dep:INC-2403:1",
+   "met:INC-2403:payments-api:db_pool_in_use"
+  ],
+  "acceptable_remediations": [
+   "enable_circuit_breaker",
+   "escalate_to_owner"
+  ],
+  "rationale": "fraud-partner p99 jumps from ~180ms to 2.4s; payments-api times out. Its DB pool rises to ~80% as a side effect but never saturates."
+ },
+ {
+  "case_id": "INC-2404",
+  "root_cause": "slow_upstream",
+  "root_service": "cache-redis",
+  "mandatory_evidence": [
+   [
+    "met:INC-2404:inventory-api:upstream_latency_p99_ms",
+    "met:INC-2404:inventory-api:upstream_timeout_rate"
+   ],
+   [
+    "log:INC-2404:0202",
+    "log:INC-2404:0206",
+    "log:INC-2404:0212",
+    "log:INC-2404:0216",
+    "log:INC-2404:0223",
+    "log:INC-2404:0226",
+    "log:INC-2404:0232",
+    "log:INC-2404:0240",
+    "log:INC-2404:0244",
+    "log:INC-2404:0248",
+    "log:INC-2404:0254",
+    "log:INC-2404:0258",
+    "log:INC-2404:0262",
+    "log:INC-2404:0267",
+    "log:INC-2404:0271",
+    "log:INC-2404:0277",
+    "log:INC-2404:0283",
+    "log:INC-2404:0288",
+    "log:INC-2404:0293",
+    "log:INC-2404:0299",
+    "log:INC-2404:0305",
+    "log:INC-2404:0310",
+    "log:INC-2404:0316",
+    "log:INC-2404:0321",
+    "log:INC-2404:0326",
+    "log:INC-2404:0332",
+    "log:INC-2404:0334",
+    "log:INC-2404:0340",
+    "log:INC-2404:0346",
+    "log:INC-2404:0351",
+    "log:INC-2404:0356",
+    "log:INC-2404:0359",
+    "log:INC-2404:0366",
+    "log:INC-2404:0368",
+    "log:INC-2404:0374",
+    "log:INC-2404:0380",
+    "log:INC-2404:0384",
+    "log:INC-2404:0389",
+    "log:INC-2404:0394",
+    "log:INC-2404:0400"
+   ],
+   [
+    "met:INC-2404:cache-redis:cpu_pct"
+   ]
+  ],
+  "decoy_evidence": [
+   "dep:INC-2404:1"
+  ],
+  "acceptable_remediations": [
+   "enable_circuit_breaker",
+   "escalate_to_owner"
+  ],
+  "rationale": "A full-keyspace scan pins cache-redis CPU; inventory-api cache calls slow from ~4ms to ~350ms."
+ },
+ {
+  "case_id": "INC-2405",
+  "root_cause": "config_regression",
+  "root_service": "payments-api",
+  "mandatory_evidence": [
+   [
+    "dep:INC-2405:1"
+   ],
+   [
+    "log:INC-2405:0200",
+    "log:INC-2405:0204",
+    "log:INC-2405:0209",
+    "log:INC-2405:0218",
+    "log:INC-2405:0221",
+    "log:INC-2405:0225",
+    "log:INC-2405:0230",
+    "log:INC-2405:0239",
+    "log:INC-2405:0240",
+    "log:INC-2405:0246",
+    "log:INC-2405:0251",
+    "log:INC-2405:0254",
+    "log:INC-2405:0261",
+    "log:INC-2405:0266",
+    "log:INC-2405:0271",
+    "log:INC-2405:0273",
+    "log:INC-2405:0280",
+    "log:INC-2405:0285",
+    "log:INC-2405:0289",
+    "log:INC-2405:0295",
+    "log:INC-2405:0298",
+    "log:INC-2405:0305",
+    "log:INC-2405:0311",
+    "log:INC-2405:0315",
+    "log:INC-2405:0318",
+    "log:INC-2405:0325",
+    "log:INC-2405:0331",
+    "log:INC-2405:0333",
+    "log:INC-2405:0337",
+    "log:INC-2405:0343",
+    "log:INC-2405:0348",
+    "log:INC-2405:0351",
+    "log:INC-2405:0357",
+    "log:INC-2405:0360",
+    "log:INC-2405:0370",
+    "log:INC-2405:0373",
+    "log:INC-2405:0380",
+    "log:INC-2405:0383",
+    "log:INC-2405:0388",
+    "log:INC-2405:0393",
+    "log:INC-2405:0398",
+    "log:INC-2405:0405",
+    "log:INC-2405:0410",
+    "log:INC-2405:0414",
+    "log:INC-2405:0418"
+   ],
+   [
+    "met:INC-2405:payments-api:error_rate",
+    "met:INC-2405:checkout-api:error_rate"
+   ]
+  ],
+  "decoy_evidence": [
+   "met:INC-2405:payments-api:upstream_latency_p99_ms"
+  ],
+  "acceptable_remediations": [
+   "revert_config",
+   "rollback_deployment"
+  ],
+  "rationale": "payments-api v5.0.0 dropped PAYMENTS_TIMEOUT_MS from its config; half of the pods fail config validation on each request path."
+ },
+ {
+  "case_id": "INC-2406",
+  "root_cause": "config_regression",
+  "root_service": "edge-gateway",
+  "mandatory_evidence": [
+   [
+    "dep:INC-2406:1"
+   ],
+   [
+    "log:INC-2406:0204",
+    "log:INC-2406:0210",
+    "log:INC-2406:0213",
+    "log:INC-2406:0217",
+    "log:INC-2406:0223",
+    "log:INC-2406:0228",
+    "log:INC-2406:0233",
+    "log:INC-2406:0238",
+    "log:INC-2406:0243",
+    "log:INC-2406:0246",
+    "log:INC-2406:0251",
+    "log:INC-2406:0256",
+    "log:INC-2406:0261",
+    "log:INC-2406:0265",
+    "log:INC-2406:0273",
+    "log:INC-2406:0275",
+    "log:INC-2406:0278",
+    "log:INC-2406:0284",
+    "log:INC-2406:0290",
+    "log:INC-2406:0292",
+    "log:INC-2406:0299",
+    "log:INC-2406:0304",
+    "log:INC-2406:0306",
+    "log:INC-2406:0311",
+    "log:INC-2406:0317",
+    "log:INC-2406:0322",
+    "log:INC-2406:0328",
+    "log:INC-2406:0333",
+    "log:INC-2406:0338",
+    "log:INC-2406:0340",
+    "log:INC-2406:0346",
+    "log:INC-2406:0349",
+    "log:INC-2406:0356",
+    "log:INC-2406:0359",
+    "log:INC-2406:0366",
+    "log:INC-2406:0370",
+    "log:INC-2406:0373",
+    "log:INC-2406:0377",
+    "log:INC-2406:0384",
+    "log:INC-2406:0388"
+   ],
+   [
+    "met:INC-2406:edge-gateway:error_rate"
+   ]
+  ],
+  "decoy_evidence": [
+   "met:INC-2406:search-api:cpu_pct",
+   "log:INC-2406:0152"
+  ],
+  "acceptable_remediations": [
+   "revert_config",
+   "rollback_deployment"
+  ],
+  "rationale": "A routing flag points to a variant that does not exist; edge-gateway rejects ~12% of search routes."
+ },
+ {
+  "case_id": "INC-2407",
+  "root_cause": "queue_backlog",
+  "root_service": "fulfillment-worker",
+  "mandatory_evidence": [
+   [
+    "met:INC-2407:order-events:queue_depth",
+    "met:INC-2407:fulfillment-worker:consumer_lag_s"
+   ],
+   [
+    "met:INC-2407:fulfillment-worker:replicas_ready",
+    "log:INC-2407:0186",
+    "log:INC-2407:0198",
+    "log:INC-2407:0203",
+    "log:INC-2407:0211",
+    "log:INC-2407:0220",
+    "log:INC-2407:0228",
+    "log:INC-2407:0235",
+    "log:INC-2407:0243",
+    "log:INC-2407:0252",
+    "log:INC-2407:0260",
+    "log:INC-2407:0269",
+    "log:INC-2407:0277",
+    "log:INC-2407:0286",
+    "log:INC-2407:0296",
+    "log:INC-2407:0300",
+    "log:INC-2407:0311",
+    "log:INC-2407:0315",
+    "log:INC-2407:0325",
+    "log:INC-2407:0330",
+    "log:INC-2407:0342",
+    "log:INC-2407:0348",
+    "log:INC-2407:0356",
+    "log:INC-2407:0364",
+    "log:INC-2407:0370",
+    "log:INC-2407:0379"
+   ]
+  ],
+  "decoy_evidence": [
+   "dep:INC-2407:1"
+  ],
+  "acceptable_remediations": [
+   "scale_consumers",
+   "escalate_to_owner"
+  ],
+  "rationale": "Larger order payloads push fulfillment-worker over its memory limit; pods are OOMKilled and the backlog grows."
+ },
+ {
+  "case_id": "INC-2408",
+  "root_cause": "queue_backlog",
+  "root_service": "notify-worker",
+  "mandatory_evidence": [
+   [
+    "met:INC-2408:order-events:queue_depth",
+    "met:INC-2408:notify-worker:consumer_lag_s"
+   ],
+   [
+    "met:INC-2408:order-events:publish_rate",
+    "met:INC-2408:notify-worker:cpu_pct"
+   ]
+  ],
+  "decoy_evidence": [
+   "met:INC-2408:edge-gateway:request_rate"
+  ],
+  "acceptable_remediations": [
+   "scale_consumers"
+  ],
+  "rationale": "Publish rate triples during a promotion; notify-worker replicas are CPU-saturated and fall behind."
+ },
+ {
+  "case_id": "INC-2409",
+  "root_cause": "false_alarm",
+  "root_service": null,
+  "mandatory_evidence": [
+   [
+    "met:INC-2409:edge-gateway:error_rate",
+    "met:INC-2409:edge-gateway:request_rate"
+   ],
+   [
+    "log:INC-2409:0190",
+    "log:INC-2409:0198",
+    "log:INC-2409:0204",
+    "log:INC-2409:0211",
+    "log:INC-2409:0216",
+    "log:INC-2409:0224",
+    "log:INC-2409:0228",
+    "log:INC-2409:0234",
+    "log:INC-2409:0243",
+    "log:INC-2409:0248",
+    "log:INC-2409:0256",
+    "log:INC-2409:0261",
+    "log:INC-2409:0267",
+    "log:INC-2409:0272",
+    "log:INC-2409:0280",
+    "log:INC-2409:0283",
+    "log:INC-2409:0289",
+    "log:INC-2409:0295",
+    "log:INC-2409:0301",
+    "log:INC-2409:0307",
+    "log:INC-2409:0313",
+    "log:INC-2409:0319",
+    "log:INC-2409:0325",
+    "log:INC-2409:0330",
+    "log:INC-2409:0336",
+    "log:INC-2409:0340",
+    "log:INC-2409:0350",
+    "log:INC-2409:0352",
+    "log:INC-2409:0356",
+    "log:INC-2409:0365"
+   ]
+  ],
+  "decoy_evidence": [
+   "dep:INC-2409:1"
+  ],
+  "acceptable_remediations": [
+   "tune_alert",
+   "escalate_to_owner"
+  ],
+  "rationale": "Only the ap-south synthetic probe fails on DNS; real traffic, error rate and latency are flat."
+ },
+ {
+  "case_id": "INC-2410",
+  "root_cause": "false_alarm",
+  "root_service": null,
+  "mandatory_evidence": [
+   [
+    "met:INC-2410:search-api:error_rate",
+    "met:INC-2410:search-api:latency_p99_ms"
+   ],
+   [
+    "log:INC-2410:0199"
+   ]
+  ],
+  "decoy_evidence": [],
+  "acceptable_remediations": [
+   "tune_alert"
+  ],
+  "rationale": "Scheduled nightly reindex drives CPU; latency and errors stay flat."
+ },
+ {
+  "case_id": "INC-2411",
+  "root_cause": "unknown",
+  "root_service": null,
+  "mandatory_evidence": [
+   [
+    "met:INC-2411:checkout-api:error_rate"
+   ],
+   [
+    "dep:INC-2411:1"
+   ],
+   [
+    "gap:INC-2411:checkout-api:db_pool_in_use",
+    "gap:INC-2411:orders-db:connections_active"
+   ]
+  ],
+  "decoy_evidence": [],
+  "acceptable_remediations": [
+   "gather_more_data",
+   "escalate_to_owner",
+   "rollback_deployment"
+  ],
+  "rationale": "A code-only deploy, a mild (2x) upstream wobble and generic 500s coincide while DB pool and orders-db telemetry are missing. No evidence separates the candidates."
+ },
+ {
+  "case_id": "INC-2412",
+  "root_cause": "unknown",
+  "root_service": null,
+  "mandatory_evidence": [
+   [
+    "met:INC-2412:payments-api:db_pool_in_use"
+   ],
+   [
+    "met:INC-2412:payments-api:upstream_latency_p99_ms"
+   ],
+   [
+    "gap:INC-2412:orders-db:query_latency_p99_ms",
+    "gap:INC-2412:orders-db:connections_active"
+   ]
+  ],
+  "decoy_evidence": [],
+  "acceptable_remediations": [
+   "gather_more_data",
+   "escalate_to_owner"
+  ],
+  "rationale": "payments-api pool saturation and fraud-partner latency start in the same minute and end together; orders-db telemetry is missing, so DB contention vs. slow upstream cannot be separated."
+ },
+ {
+  "case_id": "INC-2413",
+  "root_cause": "db_pool_exhaustion",
+  "root_service": "payments-api",
+  "mandatory_evidence": [
+   [
+    "met:INC-2413:payments-api:db_pool_in_use",
+    "met:INC-2413:payments-api:db_pool_wait_ms"
+   ],
+   [
+    "dep:INC-2413:1"
+   ],
+   [
+    "log:INC-2413:0072",
+    "log:INC-2413:0082",
+    "log:INC-2413:0090",
+    "log:INC-2413:0102",
+    "log:INC-2413:0117",
+    "log:INC-2413:0130",
+    "log:INC-2413:0143",
+    "log:INC-2413:0153",
+    "log:INC-2413:0166",
+    "log:INC-2413:0179",
+    "log:INC-2413:0191",
+    "log:INC-2413:0203",
+    "log:INC-2413:0215",
+    "log:INC-2413:0230",
+    "log:INC-2413:0242",
+    "log:INC-2413:0257",
+    "log:INC-2413:0269",
+    "log:INC-2413:0283",
+    "log:INC-2413:0298",
+    "log:INC-2413:0312",
+    "log:INC-2413:0327",
+    "log:INC-2413:0340",
+    "log:INC-2413:0354",
+    "log:INC-2413:0369",
+    "log:INC-2413:0381",
+    "log:INC-2413:0210",
+    "log:INC-2413:0217",
+    "log:INC-2413:0221",
+    "log:INC-2413:0228",
+    "log:INC-2413:0234",
+    "log:INC-2413:0240",
+    "log:INC-2413:0244",
+    "log:INC-2413:0252",
+    "log:INC-2413:0258",
+    "log:INC-2413:0262",
+    "log:INC-2413:0268",
+    "log:INC-2413:0277",
+    "log:INC-2413:0281",
+    "log:INC-2413:0290",
+    "log:INC-2413:0295",
+    "log:INC-2413:0303",
+    "log:INC-2413:0308",
+    "log:INC-2413:0315",
+    "log:INC-2413:0323",
+    "log:INC-2413:0328",
+    "log:INC-2413:0333",
+    "log:INC-2413:0339",
+    "log:INC-2413:0347",
+    "log:INC-2413:0352",
+    "log:INC-2413:0357",
+    "log:INC-2413:0365",
+    "log:INC-2413:0371",
+    "log:INC-2413:0377",
+    "log:INC-2413:0386",
+    "log:INC-2413:0390"
+   ]
+  ],
+  "decoy_evidence": [
+   "met:INC-2413:payments-api:upstream_latency_p99_ms"
+  ],
+  "acceptable_remediations": [
+   "rollback_deployment",
+   "adjust_connection_pool"
+  ],
+  "rationale": "payments-api v5.2.0 leaks a connection on a refund error path; in-use climbs over 40 minutes to 30/30."
+ },
+ {
+  "case_id": "INC-2414",
+  "root_cause": "slow_upstream",
+  "root_service": "fraud-partner",
+  "mandatory_evidence": [
+   [
+    "met:INC-2414:payments-api:upstream_latency_p99_ms",
+    "met:INC-2414:payments-api:upstream_timeout_rate"
+   ],
+   [
+    "log:INC-2414:0206",
+    "log:INC-2414:0210",
+    "log:INC-2414:0213",
+    "log:INC-2414:0218",
+    "log:INC-2414:0225",
+    "log:INC-2414:0230",
+    "log:INC-2414:0234",
+    "log:INC-2414:0239",
+    "log:INC-2414:0243",
+    "log:INC-2414:0249",
+    "log:INC-2414:0252",
+    "log:INC-2414:0257",
+    "log:INC-2414:0262",
+    "log:INC-2414:0268",
+    "log:INC-2414:0271",
+    "log:INC-2414:0276",
+    "log:INC-2414:0280",
+    "log:INC-2414:0285",
+    "log:INC-2414:0289",
+    "log:INC-2414:0297",
+    "log:INC-2414:0301",
+    "log:INC-2414:0304",
+    "log:INC-2414:0309",
+    "log:INC-2414:0314",
+    "log:INC-2414:0318",
+    "log:INC-2414:0324",
+    "log:INC-2414:0329",
+    "log:INC-2414:0334",
+    "log:INC-2414:0339",
+    "log:INC-2414:0341",
+    "log:INC-2414:0346",
+    "log:INC-2414:0355",
+    "log:INC-2414:0357",
+    "log:INC-2414:0360",
+    "log:INC-2414:0365",
+    "log:INC-2414:0371",
+    "log:INC-2414:0375",
+    "log:INC-2414:0383",
+    "log:INC-2414:0385",
+    "log:INC-2414:0391"
+   ]
+  ],
+  "decoy_evidence": [
+   "dep:INC-2414:1"
+  ],
+  "acceptable_remediations": [
+   "enable_circuit_breaker",
+   "escalate_to_owner"
+  ],
+  "rationale": "fraud-partner degrades; latency propagates edge-gateway \u2192 checkout \u2192 payments. A payments-api flag change 15 minutes earlier is unrelated (no config errors)."
+ },
+ {
+  "case_id": "INC-2415",
+  "root_cause": "config_regression",
+  "root_service": "inventory-api",
+  "mandatory_evidence": [
+   [
+    "dep:INC-2415:1"
+   ],
+   [
+    "log:INC-2415:0199",
+    "log:INC-2415:0202",
+    "log:INC-2415:0207",
+    "log:INC-2415:0212",
+    "log:INC-2415:0216",
+    "log:INC-2415:0219",
+    "log:INC-2415:0223",
+    "log:INC-2415:0229",
+    "log:INC-2415:0234",
+    "log:INC-2415:0239",
+    "log:INC-2415:0244",
+    "log:INC-2415:0247",
+    "log:INC-2415:0251",
+    "log:INC-2415:0256",
+    "log:INC-2415:0261",
+    "log:INC-2415:0264",
+    "log:INC-2415:0270",
+    "log:INC-2415:0273",
+    "log:INC-2415:0275",
+    "log:INC-2415:0281",
+    "log:INC-2415:0286",
+    "log:INC-2415:0291",
+    "log:INC-2415:0295",
+    "log:INC-2415:0298",
+    "log:INC-2415:0303",
+    "log:INC-2415:0306",
+    "log:INC-2415:0312",
+    "log:INC-2415:0314",
+    "log:INC-2415:0318",
+    "log:INC-2415:0322",
+    "log:INC-2415:0328",
+    "log:INC-2415:0332",
+    "log:INC-2415:0338",
+    "log:INC-2415:0341",
+    "log:INC-2415:0343",
+    "log:INC-2415:0349",
+    "log:INC-2415:0352",
+    "log:INC-2415:0358",
+    "log:INC-2415:0364",
+    "log:INC-2415:0366",
+    "log:INC-2415:0369",
+    "log:INC-2415:0375",
+    "log:INC-2415:0379",
+    "log:INC-2415:0382",
+    "log:INC-2415:0387"
+   ],
+   [
+    "met:INC-2415:checkout-api:error_rate",
+    "met:INC-2415:inventory-api:error_rate"
+   ]
+  ],
+  "decoy_evidence": [],
+  "acceptable_remediations": [
+   "revert_config",
+   "rollback_deployment"
+  ],
+  "rationale": "inventory-api config now points at a CA bundle path that does not exist; checkout's TLS handshakes to inventory fail."
+ },
+ {
+  "case_id": "INC-2416",
+  "root_cause": "queue_backlog",
+  "root_service": "notify-worker",
+  "mandatory_evidence": [
+   [
+    "met:INC-2416:notify-worker:replicas_ready",
+    "met:INC-2416:notify-worker:consume_rate"
+   ],
+   [
+    "met:INC-2416:order-events:queue_depth",
+    "met:INC-2416:notify-worker:consumer_lag_s"
+   ]
+  ],
+  "decoy_evidence": [],
+  "acceptable_remediations": [
+   "scale_consumers",
+   "escalate_to_owner"
+  ],
+  "rationale": "notify-worker pods were evicted during a node drain and never rescheduled; replicas_ready = 0."
+ },
+ {
+  "case_id": "INC-2417",
+  "root_cause": "false_alarm",
+  "root_service": null,
+  "mandatory_evidence": [
+   [
+    "met:INC-2417:edge-gateway:latency_p99_ms",
+    "met:INC-2417:edge-gateway:error_rate"
+   ],
+   [
+    "log:INC-2417:0196"
+   ]
+  ],
+  "decoy_evidence": [
+   "met:INC-2417:search-api:cpu_pct"
+  ],
+  "acceptable_remediations": [
+   "tune_alert"
+  ],
+  "rationale": "An alert-rule sync lowered the threshold from 800ms to 80ms; actual latency is unchanged."
+ },
+ {
+  "case_id": "INC-2418",
+  "root_cause": "unknown",
+  "root_service": null,
+  "mandatory_evidence": [
+   [
+    "met:INC-2418:order-events:queue_depth"
+   ],
+   [
+    "dep:INC-2418:1"
+   ],
+   [
+    "gap:INC-2418:fulfillment-worker:consumer_lag_s"
+   ]
+  ],
+  "decoy_evidence": [],
+  "acceptable_remediations": [
+   "gather_more_data",
+   "escalate_to_owner"
+  ],
+  "rationale": "Queue depth rises ~3x while lag telemetry is missing; the worker deploy shows no errors. Could be normal evening load or a slower worker build."
+ }
+]

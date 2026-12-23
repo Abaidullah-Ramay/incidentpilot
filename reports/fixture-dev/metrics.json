@@ -1,0 +1,262 @@
+{
+  "timestamp": "2026-12-22T19:18:19Z",
+  "execution": "FIXTURE: deterministic heuristic planner (no LLM). Measures pipeline + heuristic, not LLM quality.",
+  "dataset": {
+    "version": "1.0.0",
+    "seed": "20260302",
+    "content_sha256": "5d0f6c4ae3413399ff7dfc1bd29f66620bfdeffa51da95146c91d73988a57722",
+    "split": "dev",
+    "cases": [
+      "INC-2401",
+      "INC-2402",
+      "INC-2403",
+      "INC-2404",
+      "INC-2405",
+      "INC-2406",
+      "INC-2407",
+      "INC-2408",
+      "INC-2409",
+      "INC-2410",
+      "INC-2411",
+      "INC-2412"
+    ]
+  },
+  "config": {
+    "max_tool_calls": 12,
+    "deadline_seconds": 180.0,
+    "max_duplicate_calls": 2,
+    "max_no_progress_calls": 4,
+    "max_run_tokens": null,
+    "max_run_cost_usd": null,
+    "mode": "fixture",
+    "model": null,
+    "effort": null,
+    "python": "3.12.13"
+  },
+  "planners": {
+    "baseline": {
+      "label": "fixed scripted baseline v1 (no LLM)",
+      "n": 12,
+      "failures": [],
+      "accuracy": {
+        "value": 0.5833,
+        "correct": 7,
+        "n": 12
+      },
+      "planner_accuracy_before_guardrails": 0.5833,
+      "accuracy_on_known_causes": {
+        "correct": 6,
+        "n": 10
+      },
+      "unknown_handling": {
+        "abstained_when_truth_unknown": {
+          "count": 1,
+          "n": 2
+        },
+        "unknown_predictions_that_were_right": {
+          "count": 1,
+          "n": 3
+        }
+      },
+      "evidence_recall_mean": 0.4583,
+      "looked_recall_mean": 0.5,
+      "citations_valid_rate": 1.0,
+      "decoy_cited": {
+        "count": 2,
+        "n": 12
+      },
+      "remediation_appropriate": {
+        "count": 10,
+        "n": 12
+      },
+      "tool_calls": {
+        "mean": 3,
+        "max": 3
+      },
+      "budget_compliance": {
+        "count": 12,
+        "n": 12
+      },
+      "stop_reasons": {
+        "submitted": 12
+      },
+      "confidence": {
+        "high": 2,
+        "low": 8,
+        "medium": 2
+      },
+      "guardrail_flags": {
+        "not_corroborated": 5,
+        "unsupported_claim": 1
+      },
+      "latency_s": {
+        "mean": 0.017,
+        "max": 0.024
+      },
+      "cost_usd_total": 0,
+      "tokens_total": 0,
+      "distinct_tool_paths": 1,
+      "confusion": {
+        "config_regression": {
+          "config_regression": 2,
+          "db_pool_exhaustion": 0,
+          "false_alarm": 0,
+          "queue_backlog": 0,
+          "slow_upstream": 0,
+          "unknown": 0
+        },
+        "db_pool_exhaustion": {
+          "config_regression": 0,
+          "db_pool_exhaustion": 2,
+          "false_alarm": 0,
+          "queue_backlog": 0,
+          "slow_upstream": 0,
+          "unknown": 0
+        },
+        "false_alarm": {
+          "config_regression": 0,
+          "db_pool_exhaustion": 0,
+          "false_alarm": 1,
+          "queue_backlog": 0,
+          "slow_upstream": 0,
+          "unknown": 1
+        },
+        "queue_backlog": {
+          "config_regression": 1,
+          "db_pool_exhaustion": 0,
+          "false_alarm": 0,
+          "queue_backlog": 1,
+          "slow_upstream": 0,
+          "unknown": 0
+        },
+        "slow_upstream": {
+          "config_regression": 1,
+          "db_pool_exhaustion": 0,
+          "false_alarm": 0,
+          "queue_backlog": 0,
+          "slow_upstream": 0,
+          "unknown": 1
+        },
+        "unknown": {
+          "config_regression": 1,
+          "db_pool_exhaustion": 0,
+          "false_alarm": 0,
+          "queue_backlog": 0,
+          "slow_upstream": 0,
+          "unknown": 1
+        }
+      }
+    },
+    "agent": {
+      "label": "fixture heuristic planner v1 (simulated, no LLM)",
+      "n": 12,
+      "failures": [],
+      "accuracy": {
+        "value": 1.0,
+        "correct": 12,
+        "n": 12
+      },
+      "planner_accuracy_before_guardrails": 1.0,
+      "accuracy_on_known_causes": {
+        "correct": 10,
+        "n": 10
+      },
+      "unknown_handling": {
+        "abstained_when_truth_unknown": {
+          "count": 2,
+          "n": 2
+        },
+        "unknown_predictions_that_were_right": {
+          "count": 2,
+          "n": 2
+        }
+      },
+      "evidence_recall_mean": 0.75,
+      "looked_recall_mean": 0.7917,
+      "citations_valid_rate": 1.0,
+      "decoy_cited": {
+        "count": 0,
+        "n": 12
+      },
+      "remediation_appropriate": {
+        "count": 12,
+        "n": 12
+      },
+      "tool_calls": {
+        "mean": 8.67,
+        "max": 12
+      },
+      "budget_compliance": {
+        "count": 12,
+        "n": 12
+      },
+      "stop_reasons": {
+        "budget_exhausted": 3,
+        "submitted": 9
+      },
+      "confidence": {
+        "high": 10,
+        "low": 2
+      },
+      "guardrail_flags": {},
+      "latency_s": {
+        "mean": 0.033,
+        "max": 0.045
+      },
+      "cost_usd_total": 0,
+      "tokens_total": 0,
+      "distinct_tool_paths": 10,
+      "confusion": {
+        "config_regression": {
+          "config_regression": 2,
+          "db_pool_exhaustion": 0,
+          "false_alarm": 0,
+          "queue_backlog": 0,
+          "slow_upstream": 0,
+          "unknown": 0
+        },
+        "db_pool_exhaustion": {
+          "config_regression": 0,
+          "db_pool_exhaustion": 2,
+          "false_alarm": 0,
+          "queue_backlog": 0,
+          "slow_upstream": 0,
+          "unknown": 0
+        },
+        "false_alarm": {
+          "config_regression": 0,
+          "db_pool_exhaustion": 0,
+          "false_alarm": 2,
+          "queue_backlog": 0,
+          "slow_upstream": 0,
+          "unknown": 0
+        },
+        "queue_backlog": {
+          "config_regression": 0,
+          "db_pool_exhaustion": 0,
+          "false_alarm": 0,
+          "queue_backlog": 2,
+          "slow_upstream": 0,
+          "unknown": 0
+        },
+        "slow_upstream": {
+          "config_regression": 0,
+          "db_pool_exhaustion": 0,
+          "false_alarm": 0,
+          "queue_backlog": 0,
+          "slow_upstream": 2,
+          "unknown": 0
+        },
+        "unknown": {
+          "config_regression": 0,
+          "db_pool_exhaustion": 0,
+          "false_alarm": 0,
+          "queue_backlog": 0,
+          "slow_upstream": 0,
+          "unknown": 2
+        }
+      }
+    }
+  },
+  "stopped_early": null
+}

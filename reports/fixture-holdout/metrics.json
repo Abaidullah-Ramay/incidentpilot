@@ -1,0 +1,255 @@
+{
+  "timestamp": "2026-12-22T19:18:21Z",
+  "execution": "FIXTURE: deterministic heuristic planner (no LLM). Measures pipeline + heuristic, not LLM quality.",
+  "dataset": {
+    "version": "1.0.0",
+    "seed": "20260302",
+    "content_sha256": "5d0f6c4ae3413399ff7dfc1bd29f66620bfdeffa51da95146c91d73988a57722",
+    "split": "holdout",
+    "cases": [
+      "INC-2413",
+      "INC-2414",
+      "INC-2415",
+      "INC-2416",
+      "INC-2417",
+      "INC-2418"
+    ]
+  },
+  "config": {
+    "max_tool_calls": 12,
+    "deadline_seconds": 180.0,
+    "max_duplicate_calls": 2,
+    "max_no_progress_calls": 4,
+    "max_run_tokens": null,
+    "max_run_cost_usd": null,
+    "mode": "fixture",
+    "model": null,
+    "effort": null,
+    "python": "3.12.13"
+  },
+  "planners": {
+    "baseline": {
+      "label": "fixed scripted baseline v1 (no LLM)",
+      "n": 6,
+      "failures": [],
+      "accuracy": {
+        "value": 0.5,
+        "correct": 3,
+        "n": 6
+      },
+      "planner_accuracy_before_guardrails": 0.5,
+      "accuracy_on_known_causes": {
+        "correct": 3,
+        "n": 5
+      },
+      "unknown_handling": {
+        "abstained_when_truth_unknown": {
+          "count": 0,
+          "n": 1
+        },
+        "unknown_predictions_that_were_right": {
+          "count": 0,
+          "n": 1
+        }
+      },
+      "evidence_recall_mean": 0.3333,
+      "looked_recall_mean": 0.5,
+      "citations_valid_rate": 1.0,
+      "decoy_cited": {
+        "count": 1,
+        "n": 6
+      },
+      "remediation_appropriate": {
+        "count": 3,
+        "n": 6
+      },
+      "tool_calls": {
+        "mean": 3,
+        "max": 3
+      },
+      "budget_compliance": {
+        "count": 6,
+        "n": 6
+      },
+      "stop_reasons": {
+        "submitted": 6
+      },
+      "confidence": {
+        "high": 1,
+        "low": 4,
+        "medium": 1
+      },
+      "guardrail_flags": {
+        "not_corroborated": 3
+      },
+      "latency_s": {
+        "mean": 0.017,
+        "max": 0.021
+      },
+      "cost_usd_total": 0,
+      "tokens_total": 0,
+      "distinct_tool_paths": 1,
+      "confusion": {
+        "config_regression": {
+          "config_regression": 1,
+          "db_pool_exhaustion": 0,
+          "false_alarm": 0,
+          "queue_backlog": 0,
+          "slow_upstream": 0,
+          "unknown": 0
+        },
+        "db_pool_exhaustion": {
+          "config_regression": 0,
+          "db_pool_exhaustion": 0,
+          "false_alarm": 0,
+          "queue_backlog": 0,
+          "slow_upstream": 0,
+          "unknown": 1
+        },
+        "false_alarm": {
+          "config_regression": 0,
+          "db_pool_exhaustion": 0,
+          "false_alarm": 1,
+          "queue_backlog": 0,
+          "slow_upstream": 0,
+          "unknown": 0
+        },
+        "queue_backlog": {
+          "config_regression": 0,
+          "db_pool_exhaustion": 0,
+          "false_alarm": 0,
+          "queue_backlog": 1,
+          "slow_upstream": 0,
+          "unknown": 0
+        },
+        "slow_upstream": {
+          "config_regression": 1,
+          "db_pool_exhaustion": 0,
+          "false_alarm": 0,
+          "queue_backlog": 0,
+          "slow_upstream": 0,
+          "unknown": 0
+        },
+        "unknown": {
+          "config_regression": 1,
+          "db_pool_exhaustion": 0,
+          "false_alarm": 0,
+          "queue_backlog": 0,
+          "slow_upstream": 0,
+          "unknown": 0
+        }
+      }
+    },
+    "agent": {
+      "label": "fixture heuristic planner v1 (simulated, no LLM)",
+      "n": 6,
+      "failures": [],
+      "accuracy": {
+        "value": 0.8333,
+        "correct": 5,
+        "n": 6
+      },
+      "planner_accuracy_before_guardrails": 0.8333,
+      "accuracy_on_known_causes": {
+        "correct": 4,
+        "n": 5
+      },
+      "unknown_handling": {
+        "abstained_when_truth_unknown": {
+          "count": 1,
+          "n": 1
+        },
+        "unknown_predictions_that_were_right": {
+          "count": 1,
+          "n": 2
+        }
+      },
+      "evidence_recall_mean": 0.8056,
+      "looked_recall_mean": 1.0,
+      "citations_valid_rate": 1.0,
+      "decoy_cited": {
+        "count": 0,
+        "n": 6
+      },
+      "remediation_appropriate": {
+        "count": 5,
+        "n": 6
+      },
+      "tool_calls": {
+        "mean": 10,
+        "max": 12
+      },
+      "budget_compliance": {
+        "count": 6,
+        "n": 6
+      },
+      "stop_reasons": {
+        "budget_exhausted": 3,
+        "submitted": 3
+      },
+      "confidence": {
+        "high": 4,
+        "low": 2
+      },
+      "guardrail_flags": {},
+      "latency_s": {
+        "mean": 0.034,
+        "max": 0.04
+      },
+      "cost_usd_total": 0,
+      "tokens_total": 0,
+      "distinct_tool_paths": 6,
+      "confusion": {
+        "config_regression": {
+          "config_regression": 1,
+          "db_pool_exhaustion": 0,
+          "false_alarm": 0,
+          "queue_backlog": 0,
+          "slow_upstream": 0,
+          "unknown": 0
+        },
+        "db_pool_exhaustion": {
+          "config_regression": 0,
+          "db_pool_exhaustion": 1,
+          "false_alarm": 0,
+          "queue_backlog": 0,
+          "slow_upstream": 0,
+          "unknown": 0
+        },
+        "false_alarm": {
+          "config_regression": 0,
+          "db_pool_exhaustion": 0,
+          "false_alarm": 0,
+          "queue_backlog": 0,
+          "slow_upstream": 0,
+          "unknown": 1
+        },
+        "queue_backlog": {
+          "config_regression": 0,
+          "db_pool_exhaustion": 0,
+          "false_alarm": 0,
+          "queue_backlog": 1,
+          "slow_upstream": 0,
+          "unknown": 0
+        },
+        "slow_upstream": {
+          "config_regression": 0,
+          "db_pool_exhaustion": 0,
+          "false_alarm": 0,
+          "queue_backlog": 0,
+          "slow_upstream": 1,
+          "unknown": 0
+        },
+        "unknown": {
+          "config_regression": 0,
+          "db_pool_exhaustion": 0,
+          "false_alarm": 0,
+          "queue_backlog": 0,
+          "slow_upstream": 0,
+          "unknown": 1
+        }
+      }
+    }
+  },
+  "stopped_early": null
+}

@@ -1,0 +1,77 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    name: Lint, types, tests, fixture evaluation
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Fixture mode only: CI never calls a paid provider. Live tests skip without opt-in.
+      INCIDENTPILOT_MODE: fixture
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.13.5"
+      - name: Install (locked, with UI extra)
+        run: uv sync --frozen --extra ui
+      - name: Ruff lint
+        run: uv run ruff check src ui scripts tests
+      - name: Ruff format
+        run: uv run ruff format --check src ui scripts tests
+      - name: Mypy (strict)
+        run: uv run mypy
+      - name: Seed and verify dataset against the committed manifest
+        run: uv run incidentpilot seed
+      - name: Unit, integration, red-team and API-process tests
+        run: uv run pytest
+      - name: Fixture evaluation (dev and holdout)
+        run: |
+          uv run incidentpilot eval --split dev --planner both --out ci-reports/fixture-dev
+          uv run incidentpilot eval --split holdout --planner both --out ci-reports/fixture-holdout
+      - name: Fixture results match the committed reports
+        run: |
+          python3 - <<'PY'
+          import json
+          for split in ("dev", "holdout"):
+              a = json.load(open(f"reports/fixture-{split}/metrics.json"))
+              b = json.load(open(f"ci-reports/fixture-{split}/metrics.json"))
+              for p in ("agent", "baseline"):
+                  ka, kb = a["planners"][p]["accuracy"], b["planners"][p]["accuracy"]
+                  assert ka == kb, (split, p, ka, kb)
+              assert a["dataset"]["content_sha256"] == b["dataset"]["content_sha256"]
+          print("fixture metrics reproduce the committed reports")
+          PY
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: eval-reports
+          path: ci-reports/
+          if-no-files-found: ignore
+
+  docker:
+    name: Container build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t incidentpilot:ci .
+      - name: Seed and readiness smoke inside the image
+        run: |
+          docker volume create ip-rt
+          docker run --rm -v ip-rt:/app/.runtime incidentpilot:ci incidentpilot seed
+          docker run -d --name ip -p 127.0.0.1:8105:8105 -v ip-rt:/app/.runtime incidentpilot:ci
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8105/readyz && break; sleep 1; done
+          curl -fsS http://127.0.0.1:8105/readyz
+          docker rm -f ip
