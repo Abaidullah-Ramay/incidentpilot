@@ -11,7 +11,7 @@ Living record of plan, decisions, checkpoints and actual verification results. U
 | 3 | Vertical slice: fixture planner → LangGraph loop → tool gateway → report validation → API → UI | ✅ done |
 | 4 | Core: Anthropic live planner, budgets/deadline/cost caps, no-progress stop, polished UI | ✅ done (live smoke pending a key) |
 | 5 | Evaluation: baseline vs agent on dev + holdout, red-team negative tests, reports | ✅ fixture done · live ⏳ pending approval |
-| 6 | Delivery: lint/format/types/tests/smoke from clean state, Docker, CI, README, case study, deployment notes | ✅ done locally (not pushed/deployed) |
+| 6 | Delivery: lint/format/types/tests/smoke from clean state, Docker, CI, README, case study, deployment notes | ✅ done; pushed to GitHub, CI green (not deployed) |
 
 ## Environment facts (checked 2026-12-22)
 
@@ -111,5 +111,5 @@ Living record of plan, decisions, checkpoints and actual verification results. U
 
 - **Live smoke and live evaluation pending.** No `ANTHROPIC_API_KEY` in this environment, and spending needs the owner's approval. Commands are in README → Live mode.
 - **Live-mode acceptance item** "two incident types via different tool paths in live mode" is pending the live run.
-- **CI has not run on GitHub yet** (repo not pushed).
+- ~~CI has not run on GitHub yet~~ → pushed to https://github.com/Abaidullah-Ramay/incidentpilot on 2026-12-23; first CI run (51402839537) passed both jobs.
 - **No license selected** (owner decision).

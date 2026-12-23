@@ -248,7 +248,7 @@ The holdout miss is INC-2417: the agent reports `unknown` for a false alarm caus
 | Live Anthropic planner | ✅ implemented and contract-tested with a fake client (request shape, tool loop, repairs, refusals, errors, usage/cost) |
 | **Live smoke run and live evaluation** | ⏳ **pending.** No API key is configured here, and live runs cost money. To run: [Live mode](#live-mode) |
 | "Two incident types via different tool paths **in live mode**" acceptance item | ⏳ pending the live run. Fixture runs already take different paths (10 distinct paths on dev), but that is not proof of model behaviour |
-| CI (`.github/workflows/ci.yml`) | Written; it has not run on GitHub yet because the repo is not pushed |
+| CI (`.github/workflows/ci.yml`) | ✅ passing on GitHub (lint, types, tests, fixture evals vs committed reports, container readiness) |
 | Deployment | Not deployed. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) |
 
 ## Limitations
